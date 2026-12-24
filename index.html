@@ -130,6 +130,7 @@
 
 <div id="topbar">
   <div class="chip panel"><span class="gem">◆</span> 水晶 <b id="crystalCount">0</b> <span id="crystalNear" style="color:#a9c4bb"></span></div>
+  <div class="chip panel">✿ 花草 <b id="forageCount">0</b></div>
   <div class="chip panel" id="clockChip">--:--</div>
 </div>
 
@@ -222,7 +223,7 @@ var QUALITY = {
 };
 var state = {
   started: false, assetsReady: false, timeOfDay: 9.6, timePaused: false, timeTarget: null,
-  collected: 0, collectedIds: {}, autoWalk: false,
+  collected: 0, collectedIds: {}, forage: 0, autoWalk: false,
   fps: 60, pixelRatio: 1, instanceTotal: 0,
   qualityMode: 'auto', qualityTier: 'high', density: 1, grassDensity: 1, bloom: true,
   dayF: 1, drawCalls: 0
@@ -262,6 +263,11 @@ function mulberry32(seed) {
 function chunkSeed(cx, cz) { return (Math.imul(cx, 73856093) ^ Math.imul(cz, 19349663) ^ 0x9e3779b9) >>> 0; }
 
 /* ---------------- 地形高度函数（全世界唯一真源） ---------------- */
+var BRIDGE = { x: 72, z: -68, halfLength: 30, halfWidth: 2.1, deckY: 1.45 };
+function bridgeHeightAt(x, z) {
+  return Math.abs(x - BRIDGE.x) <= BRIDGE.halfLength &&
+    Math.abs(z - BRIDGE.z) <= BRIDGE.halfWidth ? BRIDGE.deckY : -Infinity;
+}
 function heightAt(x, z) {
   var h = 4.0
     + (fbm(x * 0.011 + 10, z * 0.011 + 10, 4) - 0.5) * 26
@@ -281,6 +287,7 @@ function heightAt(x, z) {
   h = lerp(h, 4.0, smoothstep(30, 13, Math.hypot(x - 96, z - 64)));
   h = lerp(h, 5.5, smoothstep(30, 13, Math.hypot(x + 54, z - 88)));
   h = lerp(h, 4.6, smoothstep(30, 13, Math.hypot(x + 36, z + 32)));
+  h = Math.max(h, bridgeHeightAt(x, z));
   return h;
 }
 function slopeAt(x, z) {
@@ -2354,6 +2361,75 @@ function buildSpawnArea() {
     baseY: h + 1.55, phase: 0 };
 }
 
+/* ---------------- 湖上木桥 ---------------- */
+function buildBridge() {
+  var g = new THREE.Group();
+  var wood = new THREE.MeshStandardMaterial({ color: 0x8b5b3e, roughness: 0.82 });
+  var darkWood = new THREE.MeshStandardMaterial({ color: 0x4f3428, roughness: 0.9 });
+  var plankGeo = new THREE.BoxGeometry(3.9, 0.22, 2.6);
+  var beamGeo = new THREE.BoxGeometry(0.28, 0.42, 3.2);
+  for (var i = 0; i < 20; i++) {
+    var plank = new THREE.Mesh(plankGeo, wood);
+    plank.position.set(BRIDGE.x - BRIDGE.halfLength + 1.5 + i * 3,
+      BRIDGE.deckY + 0.08, BRIDGE.z);
+    plank.rotation.y = (i % 2 ? 0.012 : -0.012);
+    plank.castShadow = true; plank.receiveShadow = true;
+    g.add(plank);
+    if (i % 2 === 0) {
+      var beam = new THREE.Mesh(beamGeo, darkWood);
+      beam.position.set(plank.position.x, BRIDGE.deckY - 0.23, BRIDGE.z);
+      beam.castShadow = true; g.add(beam);
+    }
+  }
+  var postGeo = new THREE.BoxGeometry(0.22, 1.35, 0.22);
+  var railGeo = new THREE.BoxGeometry(2.8, 0.16, 0.16);
+  for (var j = 0; j <= 10; j++) {
+    var px = BRIDGE.x - BRIDGE.halfLength + j * 6;
+    [-1.75, 1.75].forEach(function (pz) {
+      var post = new THREE.Mesh(postGeo, darkWood);
+      post.position.set(px, BRIDGE.deckY + 0.68, BRIDGE.z + pz);
+      post.castShadow = true; g.add(post);
+    });
+    if (j < 10) [-1.75, 1.75].forEach(function (pz) {
+      var rail = new THREE.Mesh(railGeo, darkWood);
+      rail.position.set(px + 3, BRIDGE.deckY + 1.14, BRIDGE.z + pz);
+      rail.castShadow = true; g.add(rail);
+    });
+  }
+  scene.add(g);
+  landmarkGroups.push({ group: g, x: BRIDGE.x, z: BRIDGE.z });
+}
+
+/* ---------------- 可采集花草 ---------------- */
+var forageItems = [];
+function buildForage() {
+  var spots = [
+    [-7, -5, 0], [7, 4, 1], [-10, 8, 2], [12, 10, 0],
+    [16, 2, 1], [27, 18, 2], [18, 27, 0], [31, 8, 1],
+    [48, -65, 2], [55, -57, 0], [88, -60, 1], [96, -72, 2],
+    [64, -40, 0], [81, -96, 1], [-20, 15, 2], [-31, -8, 0]
+  ];
+  spots.forEach(function (p, i) {
+    var x = p[0], z = p[1], y = heightAt(x, z);
+    if (bridgeHeightAt(x, z) > -Infinity) return;
+    var g = new THREE.Group();
+    var stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.055, 0.7, 6),
+      new THREE.MeshStandardMaterial({ color: 0x4e9a55, roughness: 0.9 }));
+    stem.position.y = 0.35; g.add(stem);
+    var bloom = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6),
+      new THREE.MeshStandardMaterial({ color: p[2] === 1 ? 0xffd36a : p[2] === 2 ? 0xc99cff : 0xff9bb1,
+        emissive: 0x24142a, roughness: 0.72 }));
+    bloom.scale.set(1, 0.55, 1); bloom.position.y = 0.78; g.add(bloom);
+    var leaf = new THREE.Mesh(new THREE.SphereGeometry(0.2, 7, 5),
+      new THREE.MeshStandardMaterial({ color: 0x66b86b, roughness: 0.88 }));
+    leaf.scale.set(1.5, 0.22, 0.55); leaf.position.set(0.18, 0.32, 0); leaf.rotation.z = -0.35; g.add(leaf);
+    g.position.set(x, y, z); g.rotation.y = i * 1.7; g.userData.baseY = y;
+    g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    scene.add(g);
+    forageItems.push({ id: 'forage:' + i, mesh: g, wx: x, wz: z, phase: i * 0.7, done: false });
+  });
+}
+
 /* ---------------- 湖畔码头 + 芦苇 + 睡莲 ---------------- */
 function buildLake() {
   var dirx = -72, dirz = 68, dl = Math.hypot(dirx, dirz);
@@ -3636,6 +3712,26 @@ function checkCrystals(time) {
   Object.keys(chunks).forEach(function (k) { chunks[k].crystals.forEach(visit); });
   return nearest;
 }
+function collectForage(item) {
+  item.done = true;
+  state.forage++;
+  document.getElementById('forageCount').textContent = state.forage;
+  toast('✿ 花草已带走（共 ' + state.forage + ' 株）');
+  chimeFallback();
+  item.mesh.visible = false;
+}
+function checkForage(time) {
+  var nearest = Infinity;
+  forageItems.forEach(function (item) {
+    if (item.done) return;
+    item.mesh.rotation.y += Math.sin(time * 0.8 + item.phase) * 0.0008;
+    item.mesh.position.y = item.mesh.userData.baseY + Math.sin(time * 1.4 + item.phase) * 0.025;
+    var d = Math.hypot(player.pos.x - item.wx, player.pos.z - item.wz);
+    if (d < nearest) nearest = d;
+    if (d < 1.75 && Math.abs(player.pos.y - item.mesh.userData.baseY) < 2.2) collectForage(item);
+  });
+  return nearest;
+}
 
 /* ---------------- 小地图 ---------------- */
 var mm = document.getElementById('minimap').getContext('2d');
@@ -3867,6 +3963,7 @@ function animate() {
     });
 
     var nearest = state.assetsReady ? checkCrystals(time) : Infinity;
+    if (state.assetsReady) checkForage(time);
     for (var i = bursts.length - 1; i >= 0; i--) {
       var b = bursts[i];
       b.t += dt;
@@ -3959,6 +4056,8 @@ loadAssets(function () {
     buildHero();
     buildVillage();
     buildSpawnArea();
+    buildBridge();
+    buildForage();
     buildSmoke();
     deferredBuilds = [
       { fn: buildTower, needs: ['Roof_Tower_RoundTiles', 'Stairs_Exterior_Straight'] },
