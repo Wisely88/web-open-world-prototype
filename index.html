@@ -10,24 +10,24 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#0b1622;
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-    color:#eef6f2; user-select:none; -webkit-user-select:none; }
+    color:#f0f7ef; user-select:none; -webkit-user-select:none; }
   #game { position:fixed; inset:0; }
   #game canvas { display:block; touch-action:none; }
   #vignette { position:fixed; inset:0; z-index:4; pointer-events:none;
     background:radial-gradient(ellipse at center, transparent 56%, rgba(5,16,22,.30) 100%); }
-  .panel { background:rgba(10,24,32,.74); border:1px solid rgba(255,255,255,.14);
+  .panel { background:rgba(8,29,27,.76); border:1px solid rgba(210,245,226,.16);
     border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.28); }
   #stats { position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); left:10px;
     padding:9px 12px; font-size:12px; line-height:1.65; min-width:168px; z-index:5;
     font-variant-numeric:tabular-nums; pointer-events:none; }
-  #stats b { color:#ffd97a; font-weight:600; }
+  #stats b { color:#ffd08a; font-weight:600; }
   #stats .dim { color:#a9c4bb; }
   #topbar { position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); left:50%;
     transform:translateX(-50%); display:flex; gap:8px; align-items:center; z-index:5; }
   .chip { padding:7px 14px; border-radius:999px; font-size:13px; white-space:nowrap;
     font-variant-numeric:tabular-nums; }
-  .chip .gem { color:#6ff2e2; }
-  .chip b { color:#ffd97a; }
+  .chip .gem { color:#8ee6c6; }
+  .chip b { color:#ffd08a; }
   #rightCol { position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); right:10px;
     display:flex; flex-direction:column; align-items:flex-end; gap:8px; z-index:6; }
   #minimapWrap { width:132px; height:132px; border-radius:50%; overflow:hidden; padding:0;
@@ -35,30 +35,30 @@
   #minimap { width:100%; height:100%; display:block; }
   #btnCol { display:flex; flex-direction:column; gap:6px; align-items:flex-end; }
   button { min-height:36px; padding:7px 14px; border-radius:999px; cursor:pointer;
-    border:1px solid rgba(255,255,255,.2); background:rgba(10,24,32,.66); color:#eef6f2;
+    border:1px solid rgba(210,245,226,.2); background:rgba(8,29,27,.70); color:#f0f7ef;
     font-size:13px; font-family:inherit; }
   button:active { transform:scale(.97); }
-  button.on { background:rgba(255,190,80,.85); color:#2a1c05; border-color:transparent; font-weight:600; }
+  button.on { background:rgba(255,190,110,.88); color:#2a1c05; border-color:transparent; font-weight:600; }
   #hint { position:fixed; left:50%; transform:translateX(-50%);
     bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     padding:8px 16px; font-size:12.5px; color:#d8e9e2; z-index:5; text-align:center;
     max-width:min(92vw,640px); pointer-events:none; line-height:1.6; }
-  #hint b { color:#ffd97a; font-weight:600; }
+  #hint b { color:#ffd08a; font-weight:600; }
   #helpBtn { position:fixed; left:10px; z-index:6;
     bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
   #help { position:fixed; left:10px; z-index:6; width:min(330px,88vw); padding:14px 16px;
     bottom:calc(60px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     font-size:13px; line-height:1.9; display:none; max-height:70vh; overflow:auto; }
   #help.open { display:block; }
-  #help h3 { margin:0 0 6px; font-size:14px; color:#ffd97a; }
+  #help h3 { margin:0 0 6px; font-size:14px; color:#ffd08a; }
   #help .k { display:inline-block; min-width:22px; text-align:center; padding:0 6px;
     border:1px solid rgba(255,255,255,.35); border-bottom-width:2px; border-radius:5px;
     font-size:12px; background:rgba(255,255,255,.08); }
-  #help a { color:#6ff2e2; }
+  #help a { color:#8ee6c6; }
   #help .credits { color:#a9c4bb; font-size:12px; line-height:1.75; }
   #toast { position:fixed; left:50%; top:22%; transform:translate(-50%,-8px); z-index:7;
-    padding:10px 22px; border-radius:999px; font-size:16px; font-weight:600; color:#b8fff4;
-    background:rgba(8,40,44,.72); border:1px solid rgba(111,242,226,.5);
+    padding:10px 22px; border-radius:999px; font-size:16px; font-weight:600; color:#d4ffe9;
+    background:rgba(8,47,42,.76); border:1px solid rgba(142,230,198,.5);
     opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; }
   #toast.show { opacity:1; transform:translate(-50%,0); }
   #joyBase { position:fixed; left:22px; width:124px; height:124px; border-radius:50%; z-index:6;
@@ -71,7 +71,7 @@
   #jumpBtn { position:fixed; right:26px; width:72px; height:72px; border-radius:50%; z-index:6;
     bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     font-size:15px; font-weight:600; display:none; touch-action:none;
-    background:rgba(255,190,80,.32); border:1.5px solid rgba(255,217,122,.7); color:#ffe9b8; }
+    background:rgba(255,190,110,.32); border:1.5px solid rgba(255,208,138,.7); color:#ffe9b8; }
   body.touch #joyBase, body.touch #jumpBtn { display:block; }
   body.touch #hint { display:none; }
   #overlay { position:fixed; inset:0; z-index:20; display:flex; flex-direction:column;
@@ -80,20 +80,20 @@
   #overlay h1 { margin:0; font-size:26px; letter-spacing:2px; font-weight:700; }
   #overlay p { margin:0; color:#a9c4bb; font-size:14px; line-height:1.7; max-width:440px; }
   .spinner { width:42px; height:42px; border-radius:50%;
-    border:4px solid rgba(255,255,255,.18); border-top-color:#6ff2e2;
+    border:4px solid rgba(255,255,255,.18); border-top-color:#8ee6c6;
     animation:spin .8s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
   #loadBarWrap { width:min(360px,80vw); height:10px; border-radius:999px;
     background:rgba(255,255,255,.14); overflow:hidden; }
   #loadBar { height:100%; width:0%; border-radius:999px;
     background:linear-gradient(90deg,#39e6d4,#ffd97a); transition:width .25s; }
-  #overlay .retry { display:none; background:#ffd97a; color:#2a1c05; font-weight:700;
+  #overlay .retry { display:none; background:#ffd08a; color:#2a1c05; font-weight:700;
     border:none; padding:10px 28px; }
   #loadHint { display:none; color:#ffd97a; font-size:13px; }
   #soundRow { display:flex; gap:6px; align-items:center; justify-content:flex-end;
     width:198px; max-width:calc(100vw - 20px); }
   #soundBtn { flex:none; padding:7px 10px; }
-  #volSlider { width:76px; flex:none; margin:0; accent-color:#ffd97a; cursor:pointer; }
+  #volSlider { width:76px; flex:none; margin:0; accent-color:#ffd08a; cursor:pointer; }
   #soundHint { position:fixed; left:50%; transform:translateX(-50%); z-index:8;
     bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     padding:9px 18px; border-radius:999px; font-size:13.5px; color:#ffe9b8;
@@ -362,7 +362,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap || THREE.PCFShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.0;
 container.appendChild(renderer.domElement);
 renderer.domElement.addEventListener('webglcontextlost', function (e) {
   e.preventDefault();
@@ -424,9 +424,9 @@ sky.frustumCulled = false;
 scene.add(sky);
 
 /* ---------------- 光照 ---------------- */
-var hemi = new THREE.HemisphereLight(0xcfe9ff, 0x3d6b5a, 0.82);
+var hemi = new THREE.HemisphereLight(0xd7f0e8, 0x345447, 0.82);
 scene.add(hemi);
-var sun = new THREE.DirectionalLight(0xfff2d8, 2.6);
+var sun = new THREE.DirectionalLight(0xffe6c2, 2.6);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.camera.left = -78; sun.shadow.camera.right = 78;
@@ -436,7 +436,7 @@ sun.shadow.bias = -0.00015;
 sun.shadow.normalBias = 0.35;
 sun.shadow.radius = 2;
 scene.add(sun); scene.add(sun.target);
-var fill = new THREE.DirectionalLight(0x8fd4e8, 0.55);
+var fill = new THREE.DirectionalLight(0xa6d8d0, 0.55);
 scene.add(fill); scene.add(fill.target);
 
 /* 柔和圆形精灵纹理（光晕/星星/萤火虫共用，程序生成） */
@@ -617,9 +617,9 @@ var mountainRing = (function () {
 /* ---------------- 湖水着色器 ---------------- */
 var waterUni = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {}]);
 waterUni.uTime = { value: 0 };
-waterUni.shallowColor = { value: new THREE.Color(0x63cfc4) };
-waterUni.deepColor = { value: new THREE.Color(0x1a7f9e) };
-waterUni.skyColor = { value: new THREE.Color(0xbfe0f0) };
+waterUni.shallowColor = { value: new THREE.Color(0x63cdb7) };
+waterUni.deepColor = { value: new THREE.Color(0x176783) };
+waterUni.skyColor = { value: new THREE.Color(0xd3e6df) };
 waterUni.sunDir = { value: new THREE.Vector3(0, 1, 0) };
 waterUni.sunColor = { value: new THREE.Color(0xfff2d8) };
 var waterMat = new THREE.ShaderMaterial({
@@ -860,7 +860,7 @@ function materialFor(name, hasColor, baseColor) {
       color: baseColor ? new THREE.Color(baseColor[0], baseColor[1], baseColor[2]) : 0xffffff,
       map: def.map ? ASSETS.tex[def.map] : null,
       normalMap: def.normal ? ASSETS.tex[def.normal] : null,
-      normalScale: new THREE.Vector2(0.55, 0.55),
+      normalScale: new THREE.Vector2(0.68, 0.68),
       alphaTest: def.alphaTest || 0,
       vertexColors: !!hasColor,
       gradientMap: toonRamp,
@@ -1362,7 +1362,7 @@ var terrainDetailUniform = { value: 1 };
 function buildTerrainMaterial() {
   var T = ASSETS.terrain;
   var mat = new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: 1, metalness: 0
+    vertexColors: true, roughness: 0.92, metalness: 0
   });
   mat.onBeforeCompile = function (shader) {
     shader.uniforms.uGrass = { value: T['grass.jpg'] };
@@ -1433,7 +1433,11 @@ function buildTerrainMaterial() {
         '}',
         'if (sw2.x > 0.003) splatCol += texture2D(uSnow, wXZ / 7.0).rgb * sw2.x;',
         'if (sw2.y > 0.003) splatCol += texture2D(uCobble, wXZ / 4.0).rgb * sw2.y;',
-        'diffuseColor.rgb *= splatCol * 1.12;'
+        'float macro = 0.94 + 0.08 * sin(wXZ.x * 0.075 + wXZ.y * 0.031) *',
+        '  sin(wXZ.y * 0.052 - wXZ.x * 0.017);',
+        'vec3 paletteTint = mix(vec3(1.03, 1.00, 0.94), vec3(0.96, 1.02, 0.96),',
+        '  clamp(sw.y + sw.z * 0.5, 0.0, 1.0));',
+        'diffuseColor.rgb *= splatCol * macro * paletteTint * 1.08;'
       ].join('\n'))
       .replace('#include <roughnessmap_fragment>', [
         'float roughnessFactor = roughness;',
@@ -2780,17 +2784,18 @@ function ensureAudioInner() {
   AU.started = true;
   AU.startedAt = performance.now();
   var comp = audioCtx.createDynamicsCompressor();
-  comp.threshold.value = -18; comp.ratio.value = 4;
+  comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 3.2;
+  comp.attack.value = 0.02; comp.release.value = 0.24;
   /* Analyser 串在压缩器与输出之间，量的是真实输出电平 */
   AU.analyser = audioCtx.createAnalyser();
   AU.analyser.fftSize = 2048;
   AU.levelData = new Float32Array(AU.analyser.fftSize);
   comp.connect(AU.analyser);
   AU.analyser.connect(audioCtx.destination);
-  AU.master = auGain(comp, Math.pow(AU.volume, 1.6));
-  AU.musicBus = auGain(AU.master, 0.9);
-  AU.sfxBus = auGain(AU.master, 0.9);
-  AU.ambBus = auGain(AU.master, 0.9);
+  AU.master = auGain(comp, Math.pow(AU.volume, 1.7));
+  AU.musicBus = auGain(AU.master, 0.78);
+  AU.sfxBus = auGain(AU.master, 0.70);
+  AU.ambBus = auGain(AU.master, 0.58);
   AU.silentEl = document.createElement('audio');
   AU.silentEl.src = 'data:application/octet-stream;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAoAAARJAASEhgYHh4eJCQqKiowMDY2Njw8QkJCSUlPT09VVVtbW2FhZ2dnbW1zc3N5eX9/f4aGjIyMkpKYmJienqSkpKqqsLCwtra8vLzDw8nJyc/P1dXV29vh4eHn5+3t7fPz+fn5//8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAV8AAAAAAAAESQjwsY6AAAAAAAAAAAAAAAAAAAAAP/7EGQAD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sSZCIP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZESP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xJkZo/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBkiQ/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EmSrD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTNj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sSZN0P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xJk3Q/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EmTdD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sSZN0P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xJk3Q/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EmTdD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sSZN0P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xJk3Q/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EmTdD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sSZN0P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xJk3Q/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EmTdD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sSZN0P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xJk3Q/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EmTdD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sSZN0P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xJk3Q/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
   AU.silentEl.loop = true;
@@ -2943,7 +2948,7 @@ function loadStems() {
           AU.lastPhraseBar = AU.barCount;
           var src = audioCtx.createBufferSource();
           src.buffer = r.decoded;
-          src.connect(auGain(AU.musicBus, 0.95));
+          src.connect(auGain(AU.musicBus, 0.62));
           src.start(audioCtx.currentTime + 0.05);
           AU.phrasePlaying = true;
           src.onended = function () { AU.phrasePlaying = false; };
@@ -3021,10 +3026,10 @@ function crystalChime() {
   if (!audioCtx) return;
   var t = audioCtx.currentTime + 0.02;
   if (AU.buffers.chime) {
-    [0, 2, 3, 5].forEach(function (idx, i) { playChimeNote(idx, t + i * 0.11, 0.5); });
+    [0, 2, 3, 5].forEach(function (idx, i) { playChimeNote(idx, t + i * 0.11, 0.34); });
     if (state.collected % 5 === 0) {
       [0, 1, 2, 3, 4, 5, 6].forEach(function (idx, i) {
-        playChimeNote(idx, t + 0.55 + i * 0.13, 0.42);
+        playChimeNote(idx, t + 0.55 + i * 0.13, 0.28);
       });
       toast('◆ 水晶共鸣 · 已收集 ' + state.collected + ' 颗');
     }
@@ -3059,7 +3064,7 @@ function playStep(sprinting) {
   src.loop = false;
   src.playbackRate.value = 0.9 + Math.random() * 0.25;
   var f = audioCtx.createBiquadFilter();
-  var peak = sprinting ? 0.20 : 0.13, decay = 0.13;
+  var peak = sprinting ? 0.14 : 0.09, decay = 0.13;
   if (kind === 'grass') { f.type = 'lowpass'; f.frequency.value = 640; }
   else if (kind === 'sand') { f.type = 'bandpass'; f.frequency.value = 1150; f.Q.value = 0.8; decay = 0.17; }
   else if (kind === 'snow') { f.type = 'bandpass'; f.frequency.value = 880; f.Q.value = 0.6; decay = 0.2; peak *= 1.15; }
@@ -3161,19 +3166,19 @@ function audioTargets() {
     t.ruins = 0.9; t.strings = 0.16;
   } else if (AU.inVillage) {
     AU.zone = night ? 'village-night' : 'village';
-    t.village = night ? 0.58 : 0.9;
-    t.night = night ? 0.38 : 0;
-    t.strings = 0.22;
+    t.village = night ? 0.48 : 0.75;
+    t.night = night ? 0.32 : 0;
+    t.strings = 0.18;
   } else if (AU.inLake) {
     AU.zone = night ? 'lake-night' : 'lake';
-    t.lake = 0.9; t.night = night ? 0.34 : 0; t.strings = 0.18;
+    t.lake = 0.72; t.night = night ? 0.28 : 0; t.strings = 0.16;
   } else if (night) {
     AU.zone = 'night';
-    t.night = 0.9; t.strings = 0.16;
+    t.night = 0.72; t.strings = 0.14;
   } else {
     AU.zone = high ? 'highland' : 'explore';
     /* 静止时退到环境声为主，移动时弦乐垫浮现，钢琴乐句密度另行调度 */
-    t.strings = high ? 0.40 : (moving ? 0.60 : 0.44);
+    t.strings = high ? 0.34 : (moving ? 0.48 : 0.34);
   }
   if (high && !AU.inVillage) {
     Object.keys(t).forEach(function (k) { if (k !== 'strings') t[k] *= 0.45; });
@@ -3191,7 +3196,7 @@ function maybePianoPhrase() {
   var name = names[Math.floor(Math.random() * names.length)];
   var src = audioCtx.createBufferSource();
   src.buffer = AU.buffers[name];
-  var g = auGain(AU.musicBus, 0.95);
+  var g = auGain(AU.musicBus, 0.62);
   src.connect(g);
   src.start(AU.nextBarAt);
   AU.lastPhraseBar = AU.barCount;
@@ -3323,14 +3328,14 @@ document.addEventListener('keydown', function () { ensureAudio(); });
 
 /* ---------------- 昼夜 ---------------- */
 var PALETTE = [
-  { t: 0.0,  top: 0x0b1e3a, hor: 0x27405e, fog: 0x1a2f47, sun: 0x9db8e8, sunI: 0.42, hemiI: 0.36 },
-  { t: 5.0,  top: 0x16294a, hor: 0x3d5570, fog: 0x2a4059, sun: 0xa8c0e8, sunI: 0.42, hemiI: 0.40 },
-  { t: 6.6,  top: 0x6aa8d4, hor: 0xf8c98d, fog: 0xe3bd93, sun: 0xffb066, sunI: 1.85, hemiI: 0.60 },
-  { t: 9.0,  top: 0x35a3dc, hor: 0xdff3e4, fog: 0xb5dccf, sun: 0xfff3d0, sunI: 2.35, hemiI: 0.82 },
-  { t: 16.5, top: 0x3398d2, hor: 0xe6f0dc, fog: 0xb2d4c6, sun: 0xffeec4, sunI: 2.2,  hemiI: 0.76 },
-  { t: 18.6, top: 0x5a7fb8, hor: 0xffa866, fog: 0xdfa678, sun: 0xff8a42, sunI: 1.6,  hemiI: 0.54 },
-  { t: 20.0, top: 0x0e2242, hor: 0x2c4462, fog: 0x1e334e, sun: 0x9db8e8, sunI: 0.42, hemiI: 0.37 },
-  { t: 24.0, top: 0x0b1e3a, hor: 0x27405e, fog: 0x1a2f47, sun: 0x9db8e8, sunI: 0.42, hemiI: 0.36 }
+  { t: 0.0,  top: 0x11172f, hor: 0x3b3f68, fog: 0x202747, sun: 0x9c9fe0, sunI: 0.42, hemiI: 0.36 },
+  { t: 5.0,  top: 0x24385b, hor: 0x65708b, fog: 0x394963, sun: 0xb8b6df, sunI: 0.46, hemiI: 0.40 },
+  { t: 6.6,  top: 0x4f83ae, hor: 0xf0a982, fog: 0xd89478, sun: 0xffa05e, sunI: 1.75, hemiI: 0.58 },
+  { t: 9.0,  top: 0x4a9ac5, hor: 0xf2e4c9, fog: 0xb8cbbf, sun: 0xfff0c6, sunI: 2.25, hemiI: 0.80 },
+  { t: 16.5, top: 0x3f91bd, hor: 0xe8e0c7, fog: 0xacbeaf, sun: 0xffe7b8, sunI: 2.08, hemiI: 0.74 },
+  { t: 18.6, top: 0x7b648c, hor: 0xffb36f, fog: 0xd48778, sun: 0xff804d, sunI: 1.48, hemiI: 0.52 },
+  { t: 20.0, top: 0x171d3b, hor: 0x41496c, fog: 0x252c4d, sun: 0xa09fdc, sunI: 0.42, hemiI: 0.37 },
+  { t: 24.0, top: 0x11172f, hor: 0x3b3f68, fog: 0x202747, sun: 0x9c9fe0, sunI: 0.42, hemiI: 0.36 }
 ];
 var _c1 = new THREE.Color(), _c2 = new THREE.Color(), _c3 = new THREE.Color();
 function paletteAt(t) {
@@ -3391,8 +3396,8 @@ function updateDayNight(dt, time) {
   skyUni.duskWarm.value = duskF;
   waterUni.sunDir.value.copy(lightDir);
   waterUni.sunColor.value.copy(sun.color).multiplyScalar(0.35 + dayF * 0.85);
-  waterUni.shallowColor.value.setHex(0x63cfc4).lerp(_c1.setHex(0x1d4e63), 1 - dayF);
-  waterUni.deepColor.value.setHex(0x1a7f9e).lerp(_c1.setHex(0x0a2c44), 1 - dayF);
+  waterUni.shallowColor.value.setHex(0x63cdb7).lerp(_c1.setHex(0x194e66), 1 - dayF);
+  waterUni.deepColor.value.setHex(0x176783).lerp(_c1.setHex(0x102f4d), 1 - dayF);
   waterUni.skyColor.value.copy(skyUni.horizonColor.value).lerp(skyUni.topColor.value, 0.35);
   _c3.setHex(0xffffff).lerp(_c1.setHex(0xffc9a3), duskF * 0.75)
     .lerp(_c2.setHex(0x33455e), 1 - dayF);
