@@ -1101,16 +1101,41 @@ function loadOneAsset(job, onBytes) {
   });
 }
 
+/* 发布版把资源内嵌在 ASSET_KB 的键中；按原始资源清单恢复文件名到 data URL 的映射，
+   这样从 GitHub 下载单文件后不再请求缺失的 assets/ 目录。 */
+var EMBEDDED_URLS = Object.keys(ASSET_KB);
+var EMBEDDED_MODEL_NAMES = CRITICAL_MODELS.concat(DEFERRED_MODELS);
+var EMBEDDED_TEX_NAMES = [
+  'bark.jpg','bark-dead.jpg','bark-twisted.jpg','leaves.png','leaves-pine.png',
+  'leaves-twisted.png','leaves-plant.png','grass.png','flowers.png','mushrooms.jpg',
+  'rocks.jpg','pathrocks.jpg','plaster.jpg','woodtrim.jpg','tiles.jpg','unevenbrick.jpg',
+  'brick.jpg','rocktrim.jpg','vine.png','metal-orn.jpg','trim-furniture.jpg',
+  'trim-metal.jpg','trim-props.jpg','trim-cloth.jpg','hexagons.png','rogue.png',
+  'plaster-normal.jpg','woodtrim-normal.jpg','tiles-normal.jpg','unevenbrick-normal.jpg'
+];
+var EMBEDDED_TERRAIN_NAMES = CRITICAL_TERRAIN.concat(DEFERRED_TERRAIN);
+var EMBEDDED_MODEL_URLS = EMBEDDED_URLS.slice(0, EMBEDDED_MODEL_NAMES.length);
+var EMBEDDED_IMAGE_URLS = EMBEDDED_URLS.slice(EMBEDDED_MODEL_NAMES.length);
+var EMBEDDED_ASSET_URL = {};
+EMBEDDED_MODEL_NAMES.forEach(function (name, i) {
+  EMBEDDED_ASSET_URL['model:' + name] = EMBEDDED_MODEL_URLS[i];
+});
+EMBEDDED_TEX_NAMES.concat(EMBEDDED_TERRAIN_NAMES).forEach(function (name, i) {
+  EMBEDDED_ASSET_URL['image:' + name] = EMBEDDED_IMAGE_URLS[i];
+});
 function assetJobs(models, tex, terrain) {
   var jobs = [];
   models.forEach(function (n) {
-    jobs.push({ kind: 'model', name: n, url: 'assets/models/' + n + '.glb' });
+    jobs.push({ kind: 'model', name: n,
+      url: EMBEDDED_ASSET_URL['model:' + n] || ('assets/models/' + n + '.glb') });
   });
   terrain.forEach(function (f) {
-    jobs.push({ kind: 'terrain', name: f, url: 'assets/terrain/' + f });
+    jobs.push({ kind: 'terrain', name: f,
+      url: EMBEDDED_ASSET_URL['image:' + f] || ('assets/terrain/' + f) });
   });
   tex.forEach(function (f) {
-    jobs.push({ kind: 'tex', name: f, url: 'assets/tex/' + f });
+    jobs.push({ kind: 'tex', name: f,
+      url: EMBEDDED_ASSET_URL['image:' + f] || ('assets/tex/' + f) });
   });
   return jobs;
 }
