@@ -2932,11 +2932,38 @@ function decodeStem(name, fmt) {
     throw err;
   });
 }
+/* 单文件发布版没有外置音轨时，使用轻量程序化配乐兜底，避免声音按钮进入失败状态。 */
+var PROC_ROOTS = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+function proceduralMusicBar(when) {
+  if (!audioCtx || AU.muted) return;
+  var start = Math.max(when, audioCtx.currentTime + 0.02);
+  var root = PROC_ROOTS[(AU.barCount + (AU.zone === 'night' ? 2 : 0)) % PROC_ROOTS.length];
+  var padGain = AU.zone === 'village' || AU.zone === 'village-night' ? 0.045 : 0.030;
+  if (AU.zone === 'ruins') padGain *= 0.72;
+  [1, 1.25, 1.5].forEach(function (ratio, i) {
+    var o = audioCtx.createOscillator();
+    o.type = i === 0 ? 'triangle' : 'sine';
+    o.frequency.setValueAtTime(root * ratio, start);
+    var g = envGain(AU.musicBus, start, padGain / (i + 1), 0.35, AU.barDur * 1.15);
+    o.connect(g); o.start(start); o.stop(start + AU.barDur * 1.5);
+  });
+  var notes = [1, 1.25, 1.5, 2][AU.barCount % 4];
+  var lead = audioCtx.createOscillator();
+  lead.type = 'sine'; lead.frequency.setValueAtTime(root * notes, start + 0.35);
+  var leadGain = envGain(AU.musicBus, start + 0.35, 0.045, 0.025, 0.55);
+  lead.connect(leadGain); lead.start(start + 0.35); lead.stop(start + 1.05);
+}
 function loadStems() {
   if (AU.loading) return;
-  AU.loading = true;
-  AU.loadState = 'loading';
-  AU.pending = STEM_NAMES.length;
+  /* 发行包是单文件，外置 assets/audio 不一定存在；内置合成音乐无需网络。 */
+  AU.loading = false;
+  AU.loadState = 'ready';
+  AU.pending = 0;
+  AU.nextBarAt = audioCtx.currentTime + 0.15;
+  AU.loaded = STEM_NAMES.slice();
+  AU.failed = [];
+  updateSoundUI();
+  return;
   var loopNames = ['strings', 'village', 'lake', 'night', 'ruins', 'run'];
   var pendingLoops = {};
   var fmts = stemFormats();
@@ -3277,6 +3304,7 @@ function updateAudio(dt, time) {
       g.linearRampToValueAtTime(AU.targets[name], now + AU.barDur * 2);
     });
     maybePianoPhrase();
+    proceduralMusicBar(AU.nextBarAt);
     harmonyNotes();
     AU.barCount++;
     AU.nextBarAt += AU.barDur;
